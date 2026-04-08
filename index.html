@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prem Patra — Suraj ka Vachan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@500;700&family=Tiro+Devanagari+Hindi&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d4a017;
+    --deep-gold: #a07010;
+    --saffron: #f77f00;
+    --crimson: #c0392b;
+    --maroon: #7d1f2a;
+    --ivory: #fdf3dc;
+    --parchment: #f5e6b8;
+    --ink: #2b1200;
+    --teal: #0a6975;
+    --rose: #d4526a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='%23d4a017' opacity='0.7'/%3E%3C/svg%3E") 12 12, auto;
+  }
+
+  /* ── RAJASTHANI BACKGROUND ── */
+  .bg-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, #7d1f2a 0%, #4a0e18 60%, #1a0508 100%);
+    overflow: hidden;
+  }
+
+  /* Sky gradient layers */
+  .bg-sky {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg,
+        #1a0508 0%,
+        #3d1220 18%,
+        #7d2d10 38%,
+        #c85a10 52%,
+        #e8890a 62%,
+        #f0c060 72%,
+        #e8b050 82%,
+        #c87830 100%
+      );
+  }
+
+  /* Stars */
+  .stars { position: absolute; inset: 0; }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.3; transform: scale(1); }
+    to   { opacity: 1;   transform: scale(1.4); }
+  }
+
+  /* Moon */
+  .moon {
+    position: absolute;
+    top: 6%;
+    right: 12%;
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle at 38% 38%, #fff8d0, #f0c840 60%, #c8960a);
+    border-radius: 50%;
+    box-shadow: 0 0 40px 12px rgba(240,200,60,0.35), 0 0 80px 30px rgba(240,180,10,0.15);
+    animation: moonGlow 4s ease-in-out infinite alternate;
+  }
+  @keyframes moonGlow {
+    from { box-shadow: 0 0 40px 12px rgba(240,200,60,0.35), 0 0 80px 30px rgba(240,180,10,0.15); }
+    to   { box-shadow: 0 0 60px 20px rgba(240,200,60,0.5),  0 0 120px 50px rgba(240,180,10,0.25); }
+  }
+
+  /* Desert ground */
+  .desert-ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 38%;
+    background: linear-gradient(180deg, #c87830 0%, #b05a10 30%, #8b3e08 70%, #5a2004 100%);
+    clip-path: polygon(0% 25%, 8% 10%, 16% 20%, 25% 5%, 33% 18%, 42% 8%, 50% 15%, 58% 4%, 67% 16%, 75% 6%, 83% 18%, 91% 8%, 100% 20%, 100% 100%, 0% 100%);
+  }
+
+  /* Sand dunes */
+  .dune {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(180deg, #d4874a, #a05020);
+  }
+  .dune1 { left: -5%; width: 45%; height: 22%; opacity: 0.7; }
+  .dune2 { right: -5%; width: 50%; height: 28%; opacity: 0.6; }
+  .dune3 { left: 30%; width: 55%; height: 18%; opacity: 0.5; bottom: 2%; }
+
+  /* Camel silhouette */
+  .camel-group {
+    position: absolute;
+    bottom: 28%;
+    left: 8%;
+    animation: camelWalk 0s linear;
+    opacity: 0.9;
+  }
+  .camel-svg { width: 90px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+
+  /* Palace / Fort silhouette */
+  .fort {
+    position: absolute;
+    bottom: 30%;
+    right: 5%;
+    width: 200px;
+    height: 130px;
+    opacity: 0.45;
+  }
+  .fort-svg { width: 100%; height: 100%; }
+
+  /* Floating diyas */
+  .diya {
+    position: absolute;
+    animation: floatDiya 6s ease-in-out infinite alternate;
+  }
+  .diya-svg { width: 28px; filter: drop-shadow(0 0 8px #f77f00); }
+  @keyframes floatDiya {
+    from { transform: translateY(0) rotate(-5deg); }
+    to   { transform: translateY(-14px) rotate(5deg); }
+  }
+  .diya1 { bottom: 34%; left: 6%;  animation-delay: 0s; }
+  .diya2 { bottom: 38%; left: 22%; animation-delay: 1.5s; }
+  .diya3 { bottom: 36%; right: 28%; animation-delay: 0.8s; }
+  .diya4 { bottom: 40%; right: 8%;  animation-delay: 2.2s; }
+
+  /* Mandana (geometric floor art) at bottom */
+  .mandana {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: repeating-linear-gradient(90deg, #d4a017 0px, #d4a017 8px, transparent 8px, transparent 16px, #c0392b 16px, #c0392b 24px, transparent 24px, transparent 32px);
+  }
+
+  /* Decorative jhaarokha frames */
+  .jhaarokha {
+    position: absolute;
+    top: 5%;
+    width: 60px;
+    opacity: 0.35;
+  }
+  .jhaarokha.left  { left: 2%; }
+  .jhaarokha.right { right: 2%; transform: scaleX(-1); }
+
+  /* ── LANDING SCREEN ── */
+  .landing {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .landing.hide {
+    opacity: 0;
+    transform: translateY(-40px);
+    pointer-events: none;
+  }
+
+  .landing-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    color: #f0c840;
+    text-shadow: 0 0 30px rgba(240,200,60,0.6), 0 2px 4px rgba(0,0,0,0.6);
+    margin-bottom: 0.3rem;
+    animation: titleGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes titleGlow {
+    from { text-shadow: 0 0 20px rgba(240,200,60,0.4), 0 2px 4px rgba(0,0,0,0.6); }
+    to   { text-shadow: 0 0 50px rgba(240,200,60,0.9), 0 2px 4px rgba(0,0,0,0.6); }
+  }
+
+  .landing-hindi {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: #f5c060;
+    margin-bottom: 0.8rem;
+    opacity: 0.9;
+  }
+
+  .landing-sub {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(0.85rem, 2vw, 1.1rem);
+    color: #e8a060;
+    font-style: italic;
+    margin-bottom: 3rem;
+    letter-spacing: 0.06em;
+    max-width: 500px;
+  }
+
+  .scroll-icon-wrap {
+    position: relative;
+    cursor: pointer;
+    animation: bounce 2.5s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-12px); }
+  }
+
+  .scroll-icon-wrap:hover .scroll-clickable {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 20px rgba(212,160,23,0.8));
+  }
+
+  .scroll-clickable {
+    width: clamp(140px, 28vw, 200px);
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5)) drop-shadow(0 0 12px rgba(212,160,23,0.4));
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .click-hint {
+    margin-top: 1.2rem;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.9rem;
+    color: #f0c840;
+    letter-spacing: 0.14em;
+    opacity: 0.8;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50%       { opacity: 1; }
+  }
+
+  /* Floating petals */
+  .petal {
+    position: fixed;
+    font-size: 16px;
+    pointer-events: none;
+    animation: petalFall linear infinite;
+    z-index: 2;
+    opacity: 0;
+  }
+  @keyframes petalFall {
+    0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── AGREEMENT OVERLAY ── */
+  .agreement-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    backdrop-filter: blur(2px);
+    background: rgba(20,5,0,0.55);
+  }
+
+  .agreement-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* The unrolling scroll */
+  .scroll-document {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    max-height: 92vh;
+    overflow-y: auto;
+    transform: scaleY(0.02);
+    transform-origin: top center;
+    transition: transform 0.9s cubic-bezier(0.22,1,0.36,1);
+    scrollbar-width: thin;
+    scrollbar-color: #d4a017 #3a1800;
+  }
+
+  .scroll-document.unrolled {
+    transform: scaleY(1);
+  }
+
+  .scroll-document::-webkit-scrollbar { width: 6px; }
+  .scroll-document::-webkit-scrollbar-track { background: #3a1800; }
+  .scroll-document::-webkit-scrollbar-thumb { background: #d4a017; border-radius: 3px; }
+
+  /* Top rod */
+  .scroll-rod {
+    width: 100%;
+    height: 44px;
+    background: linear-gradient(180deg, #f0d060 0%, #c89020 30%, #a07010 70%, #d4a020 100%);
+    border-radius: 22px;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,200,0.3);
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .scroll-rod::before, .scroll-rod::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f5e060, #b08020 60%, #805000);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+  }
+  .scroll-rod::before { left: -14px; }
+  .scroll-rod::after  { right: -14px; }
+
+  /* Parchment body */
+  .parchment-body {
+    background:
+      linear-gradient(160deg, #fdf6e0 0%, #f8eccc 35%, #f2e0b0 70%, #ead8a0 100%);
+    border-left: 4px solid #c8a040;
+    border-right: 4px solid #c8a040;
+    padding: 3rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Texture lines */
+  .parchment-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 30px,
+      rgba(160,110,20,0.07) 31px
+    );
+    pointer-events: none;
+  }
+
+  /* Aged corners */
+  .parchment-body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 30% 20% at 0% 0%, rgba(100,50,0,0.12) 0%, transparent 100%),
+      radial-gradient(ellipse 30% 20% at 100% 0%, rgba(100,50,0,0.12) 0%, transparent 100%),
+      radial-gradient(ellipse 30% 20% at 0% 100%, rgba(100,50,0,0.15) 0%, transparent 100%),
+      radial-gradient(ellipse 30% 20% at 100% 100%, rgba(100,50,0,0.15) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* Inner decorative border */
+  .inner-frame {
+    border: 2px solid #c8701a;
+    border-radius: 2px;
+    padding: 2rem 2.2rem;
+    position: relative;
+  }
+
+  /* Rajasthani corner flowers */
+  .corner-flower {
+    position: absolute;
+    font-size: 22px;
+    color: #c8701a;
+    line-height: 1;
+    opacity: 0.9;
+  }
+  .cf-tl { top: -12px; left: -12px; }
+  .cf-tr { top: -12px; right: -12px; }
+  .cf-bl { bottom: -12px; left: -12px; }
+  .cf-br { bottom: -12px; right: -12px; }
+
+  /* Top border decoration */
+  .top-motif {
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f5e6b8;
+    padding: 0 10px;
+    font-size: 18px;
+    color: #c8701a;
+    letter-spacing: 4px;
+    white-space: nowrap;
+  }
+
+  /* Wax seal */
+  .wax-seal {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 30%, #e84a2a, #a0200a 55%, #7a1008);
+    border: 3px solid #7a1008;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow:
+      0 4px 16px rgba(160,32,10,0.5),
+      inset 0 1px 0 rgba(255,200,180,0.2);
+    position: relative;
+    animation: sealPulse 3s ease-in-out infinite alternate;
+  }
+  @keyframes sealPulse {
+    from { box-shadow: 0 4px 16px rgba(160,32,10,0.5); }
+    to   { box-shadow: 0 4px 30px rgba(200,60,20,0.7), 0 0 50px rgba(200,60,20,0.2); }
+  }
+  .seal-label {
+    color: #ffe8d8;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-align: center;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .seal-heart { font-size: 22px; margin-bottom: 1px; display: block; }
+
+  /* Title section */
+  .doc-tag {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #8b3a12;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .doc-title {
+    font-family: 'IM Fell English', serif;
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: #5a1800;
+    font-style: italic;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .doc-subtitle {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: #a0480e;
+    margin-bottom: 1rem;
+  }
+
+  .divider-raj {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0.9rem 0;
+  }
+  .div-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #c8701a, transparent); }
+  .div-icon { color: #c8701a; font-size: 16px; flex-shrink: 0; }
+
+  /* Body paragraphs */
+  .body-para {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(13px, 1.8vw, 15px);
+    line-height: 1.95;
+    color: #2b1000;
+    text-align: justify;
+    margin-bottom: 1rem;
+  }
+
+  /* Clauses */
+  .clause {
+    background: rgba(200,112,26,0.08);
+    border-left: 4px solid #c8701a;
+    border-radius: 0 8px 8px 0;
+    padding: 0.9rem 1.2rem;
+    margin: 1rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .clause::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #c8701a, transparent);
+  }
+
+  .clause-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #c8701a;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .clause-body {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(13px, 1.7vw, 14.5px);
+    line-height: 1.85;
+    color: #2b1000;
+  }
+
+  /* Marwadi oath block */
+  .oath-block {
+    background: linear-gradient(135deg, rgba(200,112,26,0.12), rgba(160,60,10,0.06));
+    border: 1.5px dashed #c8701a;
+    border-radius: 8px;
+    padding: 1rem 1.3rem;
+    margin: 1.2rem 0;
+    text-align: center;
+  }
+  .oath-text {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(13px, 1.8vw, 15.5px);
+    color: #5a1800;
+    line-height: 1.9;
+  }
+  .oath-translation {
+    font-family: 'IM Fell English', serif;
+    font-size: 12px;
+    color: #a05828;
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  /* Witness / signature row */
+  .sig-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0 1rem;
+    margin-top: 2rem;
+    align-items: start;
+  }
+  .sig-col { }
+  .sig-divider { width: 1px; background: rgba(200,112,26,0.3); align-self: stretch; }
+
+  .sig-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a05828;
+    margin-bottom: 8px;
+  }
+
+  .signature-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    color: #14306b;
+    line-height: 1;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid #2b1000;
+    display: inline-block;
+  }
+
+  .sig-print {
+    font-size: 11.5px;
+    color: #2b1000;
+    font-weight: 600;
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  .sig-date {
+    font-size: 11px;
+    color: #a05828;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* Right side seal area */
+  .stamp-area {
+    text-align: center;
+    padding-top: 8px;
+  }
+  .stamp-circle {
+    width: 80px;
+    height: 80px;
+    border: 2.5px solid #c8701a;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 11px;
+    color: #c8701a;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: center;
+    line-height: 1.4;
+    background: rgba(200,112,26,0.06);
+  }
+
+  /* Accept button */
+  .accept-btn {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 1.8rem auto 0;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #c8701a, #9a4e0a, #c8701a);
+    background-size: 200% 100%;
+    color: #fff8ee;
+    border: 1.5px solid #e8a040;
+    border-radius: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(160,78,10,0.4), inset 0 1px 0 rgba(255,220,150,0.2);
+    transition: background-position 0.4s ease, transform 0.2s, box-shadow 0.2s;
+  }
+  .accept-btn:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(160,78,10,0.6);
+  }
+  .accept-btn:active { transform: scale(0.97); }
+  .accept-btn:disabled {
+    background: linear-gradient(135deg, #2a6a30, #1a4a22);
+    border-color: #4a9050;
+    cursor: default;
+    transform: none;
+  }
+
+  /* Confirmation banner */
+  .confirmed-banner {
+    display: none;
+    background: linear-gradient(135deg, rgba(20,70,28,0.9), rgba(10,50,18,0.9));
+    border: 1.5px solid #4a9050;
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: center;
+    color: #a0f0a8;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 1rem;
+    animation: fadeIn 0.6s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .confirmed-banner.show { display: block; }
+
+  /* Close button */
+  .close-btn {
+    position: fixed;
+    top: 1.2rem;
+    right: 1.2rem;
+    z-index: 200;
+    background: rgba(20,5,0,0.7);
+    border: 1px solid #d4a017;
+    color: #d4a017;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .close-btn.show { display: flex; }
+  .close-btn:hover { background: rgba(212,160,23,0.2); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .parchment-body { padding: 2rem 1.5rem; }
+    .inner-frame { padding: 1.4rem 1rem; }
+    .sig-row { grid-template-columns: 1fr; gap: 1.2rem; }
+    .sig-divider { display: none; }
+    .jhaarokha { display: none; }
+    .fort { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND SCENE -->
+<div class="bg-scene">
+  <div class="bg-sky"></div>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Moon -->
+  <div class="moon"></div>
+
+  <!-- Fort silhouette -->
+  <div class="fort">
+    <svg class="fort-svg" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="70" width="160" height="60" fill="#1a0508"/>
+      <rect x="30" y="50" width="20" height="30" fill="#1a0508"/>
+      <rect x="70" y="40" width="25" height="40" fill="#1a0508"/>
+      <rect x="110" y="40" width="25" height="40" fill="#1a0508"/>
+      <rect x="150" y="50" width="20" height="30" fill="#1a0508"/>
+      <!-- Battlements -->
+      <rect x="30" y="44" width="5" height="8" fill="#1a0508"/>
+      <rect x="38" y="44" width="5" height="8" fill="#1a0508"/>
+      <rect x="46" y="44" width="4" height="8" fill="#1a0508"/>
+      <rect x="70" y="34" width="5" height="8" fill="#1a0508"/>
+      <rect x="78" y="34" width="5" height="8" fill="#1a0508"/>
+      <rect x="86" y="34" width="5" height="8" fill="#1a0508"/>
+      <rect x="110" y="34" width="5" height="8" fill="#1a0508"/>
+      <rect x="118" y="34" width="5" height="8" fill="#1a0508"/>
+      <rect x="126" y="34" width="5" height="8" fill="#1a0508"/>
+      <rect x="150" y="44" width="5" height="8" fill="#1a0508"/>
+      <rect x="158" y="44" width="5" height="8" fill="#1a0508"/>
+      <rect x="166" y="44" width="4" height="8" fill="#1a0508"/>
+      <!-- Arch windows -->
+      <ellipse cx="82" cy="65" rx="8" ry="12" fill="#3d1220"/>
+      <ellipse cx="118" cy="65" rx="8" ry="12" fill="#3d1220"/>
+      <!-- Main gate arch -->
+      <ellipse cx="100" cy="105" rx="18" ry="25" fill="#3d1220"/>
+      <!-- Dome / chhatri -->
+      <ellipse cx="82" cy="40" rx="10" ry="6" fill="#1a0508"/>
+      <rect x="80" y="30" width="4" height="12" fill="#1a0508"/>
+      <ellipse cx="82" cy="30" rx="6" ry="4" fill="#1a0508"/>
+      <ellipse cx="118" cy="40" rx="10" ry="6" fill="#1a0508"/>
+      <rect x="116" y="30" width="4" height="12" fill="#1a0508"/>
+      <ellipse cx="118" cy="30" rx="6" ry="4" fill="#1a0508"/>
+    </svg>
+  </div>
+
+  <!-- Camel -->
+  <div class="camel-group">
+    <svg class="camel-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="48" rx="35" ry="16" fill="#2b0e00"/>
+      <ellipse cx="75" cy="34" rx="14" ry="20" fill="#2b0e00"/>
+      <ellipse cx="55" cy="38" rx="12" ry="16" fill="#2b0e00"/>
+      <ellipse cx="42" cy="36" rx="8" ry="12" fill="#2b0e00"/>
+      <ellipse cx="84" cy="24" rx="8" ry="10" fill="#2b0e00"/>
+      <ellipse cx="96" cy="20" rx="6" ry="5" fill="#2b0e00"/>
+      <ellipse cx="100" cy="18" rx="4" ry="3" fill="#2b0e00"/>
+      <rect x="20" y="60" width="7" height="20" rx="3" fill="#2b0e00"/>
+      <rect x="35" y="62" width="7" height="18" rx="3" fill="#2b0e00"/>
+      <rect x="75" y="60" width="7" height="20" rx="3" fill="#2b0e00"/>
+      <rect x="90" y="62" width="7" height="18" rx="3" fill="#2b0e00"/>
+    </svg>
+  </div>
+
+  <!-- Jhaarokha frames -->
+  <div class="jhaarokha left">
+    <svg viewBox="0 0 60 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="5" width="50" height="90" rx="25" stroke="#d4a017" stroke-width="2.5" fill="none"/>
+      <rect x="10" y="100" width="40" height="45" rx="4" stroke="#d4a017" stroke-width="2" fill="none"/>
+      <line x1="30" y1="5" x2="30" y2="95" stroke="#d4a017" stroke-width="1.5"/>
+      <line x1="5" y1="60" x2="55" y2="60" stroke="#d4a017" stroke-width="1.5"/>
+      <circle cx="30" cy="35" r="5" stroke="#d4a017" stroke-width="1.5" fill="none"/>
+      <line x1="10" y1="100" x2="50" y2="100" stroke="#d4a017" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="jhaarokha right">
+    <svg viewBox="0 0 60 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="5" width="50" height="90" rx="25" stroke="#d4a017" stroke-width="2.5" fill="none"/>
+      <rect x="10" y="100" width="40" height="45" rx="4" stroke="#d4a017" stroke-width="2" fill="none"/>
+      <line x1="30" y1="5" x2="30" y2="95" stroke="#d4a017" stroke-width="1.5"/>
+      <line x1="5" y1="60" x2="55" y2="60" stroke="#d4a017" stroke-width="1.5"/>
+      <circle cx="30" cy="35" r="5" stroke="#d4a017" stroke-width="1.5" fill="none"/>
+      <line x1="10" y1="100" x2="50" y2="100" stroke="#d4a017" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- Diyas -->
+  <div class="diya diya1">
+    <svg class="diya-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="20" cy="28" rx="16" ry="8" fill="#c06010"/>
+      <ellipse cx="20" cy="24" rx="14" ry="6" fill="#e08020"/>
+      <ellipse cx="20" cy="20" rx="10" ry="4" fill="#f0a030"/>
+      <ellipse cx="20" cy="26" rx="5" ry="2.5" fill="#f5c050" opacity="0.5"/>
+      <ellipse cx="20" cy="10" rx="3" ry="8" fill="#f77f00" opacity="0.5"/>
+      <ellipse cx="20" cy="6" rx="2" ry="5" fill="#ffcc00" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="diya diya2">
+    <svg class="diya-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="20" cy="28" rx="16" ry="8" fill="#c06010"/>
+      <ellipse cx="20" cy="24" rx="14" ry="6" fill="#e08020"/>
+      <ellipse cx="20" cy="20" rx="10" ry="4" fill="#f0a030"/>
+      <ellipse cx="20" cy="26" rx="5" ry="2.5" fill="#f5c050" opacity="0.5"/>
+      <ellipse cx="20" cy="10" rx="3" ry="8" fill="#f77f00" opacity="0.5"/>
+      <ellipse cx="20" cy="6" rx="2" ry="5" fill="#ffcc00" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="diya diya3">
+    <svg class="diya-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="20" cy="28" rx="16" ry="8" fill="#c06010"/>
+      <ellipse cx="20" cy="24" rx="14" ry="6" fill="#e08020"/>
+      <ellipse cx="20" cy="20" rx="10" ry="4" fill="#f0a030"/>
+      <ellipse cx="20" cy="26" rx="5" ry="2.5" fill="#f5c050" opacity="0.5"/>
+      <ellipse cx="20" cy="10" rx="3" ry="8" fill="#f77f00" opacity="0.5"/>
+      <ellipse cx="20" cy="6" rx="2" ry="5" fill="#ffcc00" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="diya diya4">
+    <svg class="diya-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="20" cy="28" rx="16" ry="8" fill="#c06010"/>
+      <ellipse cx="20" cy="24" rx="14" ry="6" fill="#e08020"/>
+      <ellipse cx="20" cy="20" rx="10" ry="4" fill="#f0a030"/>
+      <ellipse cx="20" cy="26" rx="5" ry="2.5" fill="#f5c050" opacity="0.5"/>
+      <ellipse cx="20" cy="10" rx="3" ry="8" fill="#f77f00" opacity="0.5"/>
+      <ellipse cx="20" cy="6" rx="2" ry="5" fill="#ffcc00" opacity="0.7"/>
+    </svg>
+  </div>
+
+  <!-- Desert ground -->
+  <div class="desert-ground"></div>
+  <div class="dune dune1"></div>
+  <div class="dune dune2"></div>
+  <div class="dune dune3"></div>
+  <div class="mandana"></div>
+</div>
+
+<!-- LANDING SCREEN -->
+<div class="landing" id="landing">
+  <div class="landing-title">Prem Patra</div>
+  <div class="landing-hindi">प्रेम पत्र — दिल की बात, कागज़ पर</div>
+  <div class="landing-sub">"A promise written in ink, sealed with love, under the stars of Marwar"</div>
+
+  <div class="scroll-icon-wrap" onclick="openScroll()">
+    <!-- SVG rolled scroll -->
+    <svg class="scroll-clickable" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="rodG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f0d060"/>
+          <stop offset="30%" stop-color="#c89020"/>
+          <stop offset="70%" stop-color="#a07010"/>
+          <stop offset="100%" stop-color="#d4a020"/>
+        </linearGradient>
+        <linearGradient id="parchG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fdf3dc"/>
+          <stop offset="100%" stop-color="#ead8a0"/>
+        </linearGradient>
+      </defs>
+      <!-- Parchment -->
+      <rect x="20" y="28" width="140" height="164" rx="4" fill="url(#parchG)" stroke="#c8a040" stroke-width="2"/>
+      <!-- Lines on parchment -->
+      <line x1="35" y1="55" x2="145" y2="55" stroke="#c8a040" stroke-width="0.8" opacity="0.5"/>
+      <line x1="35" y1="70" x2="145" y2="70" stroke="#c8a040" stroke-width="0.8" opacity="0.5"/>
+      <line x1="35" y1="85" x2="145" y2="85" stroke="#c8a040" stroke-width="0.8" opacity="0.5"/>
+      <line x1="35" y1="100" x2="145" y2="100" stroke="#c8a040" stroke-width="0.8" opacity="0.5"/>
+      <line x1="35" y1="115" x2="120" y2="115" stroke="#c8a040" stroke-width="0.8" opacity="0.5"/>
+      <line x1="35" y1="130" x2="130" y2="130" stroke="#c8a040" stroke-width="0.8" opacity="0.5"/>
+      <line x1="35" y1="145" x2="110" y2="145" stroke="#c8a040" stroke-width="0.8" opacity="0.5"/>
+      <!-- Heart -->
+      <text x="90" y="172" text-anchor="middle" font-size="22" fill="#c8701a" opacity="0.7">♥</text>
+      <!-- Decorative border inside -->
+      <rect x="28" y="36" width="124" height="148" rx="2" fill="none" stroke="#c8701a" stroke-width="1" opacity="0.5" stroke-dasharray="4 3"/>
+      <!-- Top title text sim -->
+      <text x="90" y="52" text-anchor="middle" font-size="9" fill="#5a1800" font-weight="bold" letter-spacing="1">PREM PATRA</text>
+      <!-- Signature line -->
+      <line x1="35" y1="165" x2="100" y2="165" stroke="#5a1800" stroke-width="1"/>
+      <text x="55" y="162" font-size="11" fill="#14306b" font-family="Georgia, serif" font-style="italic">Suraj</text>
+      <!-- Top rod -->
+      <rect x="5" y="16" width="170" height="26" rx="13" fill="url(#rodG)" stroke="#a07010" stroke-width="1.5"/>
+      <circle cx="5" cy="29" r="16" fill="url(#rodG)" stroke="#a07010" stroke-width="1.5"/>
+      <circle cx="175" cy="29" r="16" fill="url(#rodG)" stroke="#a07010" stroke-width="1.5"/>
+      <!-- Rolled bottom -->
+      <rect x="5" y="178" width="170" height="26" rx="13" fill="url(#rodG)" stroke="#a07010" stroke-width="1.5"/>
+      <circle cx="5" cy="191" r="16" fill="url(#rodG)" stroke="#a07010" stroke-width="1.5"/>
+      <circle cx="175" cy="191" r="16" fill="url(#rodG)" stroke="#a07010" stroke-width="1.5"/>
+    </svg>
+    <div class="click-hint">✦ Click the scroll to open ✦</div>
+  </div>
+</div>
+
+<!-- CLOSE BUTTON -->
+<button class="close-btn" id="closeBtn" onclick="closeScroll()">✕</button>
+
+<!-- AGREEMENT OVERLAY -->
+<div class="agreement-overlay" id="overlay">
+  <div class="scroll-document" id="scrollDoc">
+
+    <!-- Top Rod -->
+    <div class="scroll-rod"></div>
+
+    <!-- Parchment Body -->
+    <div class="parchment-body">
+      <div class="inner-frame">
+
+        <span class="corner-flower cf-tl">❀</span>
+        <span class="corner-flower cf-tr">❀</span>
+        <span class="corner-flower cf-bl">❀</span>
+        <span class="corner-flower cf-br">❀</span>
+        <span class="top-motif">❋ ❋ ❋</span>
+
+        <!-- Seal -->
+        <div class="wax-seal">
+          <span class="seal-heart">♥</span>
+          <span class="seal-label">PREM<br>VACHAN</span>
+        </div>
+
+        <!-- Titles -->
+        <div class="doc-tag">〰 Rajasthan Ki Pavitra Dharti Par 〰</div>
+        <h1 class="doc-title">The Love Agreement</h1>
+        <div class="doc-subtitle">~ Dil Se, Imaandaari Se, Hamesha Ke Liye ~</div>
+
+        <div class="divider-raj">
+          <div class="div-line"></div>
+          <span class="div-icon">❋</span>
+          <span class="div-icon">♥</span>
+          <span class="div-icon">❋</span>
+          <div class="div-line"></div>
+        </div>
+
+        <!-- Preamble -->
+        <p class="body-para">
+          I, <strong>Suraj</strong>, son of this sacred land of Rajasthan, writing this agreement with a repentant heart, a clear conscience, and the full weight of my love — do hereby solemnly declare the following before you, my most cherished person, and before the golden sands of Thar, the timeless walls of Mehrangarh, and the star-lit skies of Marwar as my eternal witnesses:
+        </p>
+
+        <!-- Clause 1 -->
+        <div class="clause">
+          <div class="clause-title">Dhara 1 — Swikarokti · The Admission</div>
+          <div class="clause-body">
+            I openly and wholeheartedly admit that whatever happened — whatever I did, said, or failed to do — was a mistake. It was wrong, and I take full and complete responsibility for it. No excuses, no arguments, no ifs, no buts. <em>Bilkul seedha — yeh meri galti thi.</em>
+          </div>
+        </div>
+
+        <!-- Clause 2 -->
+        <div class="clause">
+          <div class="clause-title">Dhara 2 — Kshama Yaachna · The Apology</div>
+          <div class="clause-body">
+            I am deeply, sincerely, and from the innermost corner of my heart — truly sorry. I am sorry for the pain, the confusion, the hurt, or any discomfort that my actions may have caused you. I promise that this apology is not merely words written on paper; it rises from the deepest room of my dil, where only you reside.
+          </div>
+        </div>
+
+        <!-- Clause 3 -->
+        <div class="clause">
+          <div class="clause-title">Dhara 3 — Vachan · The Solemn Promise</div>
+          <div class="clause-body">
+            I vow with full sincerity, dignity, and love that this mistake shall not be repeated — not today, not tomorrow, not ever. If, by any misfortune of fate, the same thing ever happens again in the future, I grant you — my most precious person — full and absolute authority to present this very agreement before me. You may then take whatever decision your heart feels is right and just. I shall have no argument, no defense, and no case to stand on. Your judgment will be final.
+          </div>
+        </div>
+
+        <!-- Clause 4 -->
+        <div class="clause">
+          <div class="clause-title">Dhara 4 — Aadesh · Your Rights Under This Agreement</div>
+          <div class="clause-body">
+            This document may be produced at any time, in any place, before any witness. Upon its presentation, Suraj agrees to immediately: (a) listen without interruption, (b) offer a sincere apology, (c) take corrective action as directed by you, and (d) make tea if required. These are non-negotiable terms.
+          </div>
+        </div>
+
+        <!-- Marwadi Oath -->
+        <div class="divider-raj" style="margin-top:1.4rem;">
+          <div class="div-line"></div>
+          <span class="div-icon">❋</span>
+          <div class="div-line"></div>
+        </div>
+
+        <div class="oath-block">
+          <div class="oath-text">
+            जयपुर री धरती पर, मेहरानगढ़ रे किले री कसम —<br>
+            म्हारो प्यार सच्चो है, म्हारी गलती म्हाने पता है।<br>
+            आपको दुःख देणो म्हारी जिंदगी री सबसे बड़ी भूल ही।<br>
+            आज सूं, म्हारो वचन है — सीधो रहूँगो, प्यार करूँगो।<br>
+            <strong>थे म्हारे सब कुछ हो।</strong>
+          </div>
+          <div class="oath-translation">
+            "On the soil of Jaipur, I swear by the fort of Mehrangarh — my love is true, I know my mistake. Hurting you was the biggest error of my life. From today, I promise — I will walk straight, I will love you. You are everything to me."
+          </div>
+        </div>
+
+        <div class="divider-raj">
+          <div class="div-line"></div>
+          <span class="div-icon">❋</span>
+          <span class="div-icon">♥</span>
+          <span class="div-icon">❋</span>
+          <div class="div-line"></div>
+        </div>
+
+        <!-- Signatures -->
+        <div class="sig-row">
+          <div class="sig-col">
+            <div class="sig-label">Signatory — Vaaadakarta</div>
+            <div class="signature-name">Suraj</div>
+            <div class="sig-print">Suraj</div>
+            <div class="sig-date" id="sigDate"></div>
+          </div>
+          <div class="sig-divider"></div>
+          <div class="sig-col" style="text-align:right;">
+            <div class="sig-label" style="text-align:right;">Seal of Promise</div>
+            <div class="stamp-area">
+              <div class="stamp-circle">
+                ♥<br>PREM<br>SEALED
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accept Button -->
+        <button class="accept-btn" id="acceptBtn" onclick="acceptAgreement()">
+          ✦ Mujhe Ye Agreement Manzoor Hai ✦
+        </button>
+
+        <div class="confirmed-banner" id="confirmedBanner">
+          🌺 Shukriya, Suraj! Yeh agreement ab sealed ho gayi hai. 🌺<br>
+          Tumhara vachan ab in kaagzon mein hamesha ke liye darz hai.<br>
+          <span style="font-size:12px; opacity:0.8;">Agar kabhi bhool jao — toh ye kaagaz yaad dilayega. 💛</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Rod -->
+    <div class="scroll-rod"></div>
+
+  </div>
+</div>
+
+<!-- Floating petals container -->
+<div id="petals"></div>
+
+<script>
+  // Generate stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      top: ${Math.random() * 55}%;
+      left: ${Math.random() * 100}%;
+      animation-delay: ${Math.random() * 3}s;
+      animation-duration: ${1.5 + Math.random() * 2}s;
+    `;
+    starsContainer.appendChild(star);
+  }
+
+  // Set date
+  document.getElementById('sigDate').textContent =
+    'Date: ' + new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+
+  // Petals
+  const petalEmojis = ['🌸', '🌹', '🌺', '✿', '❀'];
+  const petalsContainer = document.getElementById('petals');
+
+  function createPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    p.style.cssText = `
+      left: ${Math.random() * 100}vw;
+      animation-duration: ${5 + Math.random() * 6}s;
+      animation-delay: ${Math.random() * 4}s;
+      font-size: ${12 + Math.random() * 10}px;
+    `;
+    petalsContainer.appendChild(p);
+    setTimeout(() => p.remove(), 12000);
+  }
+
+  setInterval(createPetal, 800);
+
+  // Open scroll
+  function openScroll() {
+    const landing = document.getElementById('landing');
+    const overlay = document.getElementById('overlay');
+    const scrollDoc = document.getElementById('scrollDoc');
+    const closeBtn = document.getElementById('closeBtn');
+
+    landing.classList.add('hide');
+
+    setTimeout(() => {
+      overlay.classList.add('open');
+      closeBtn.classList.add('show');
+      setTimeout(() => {
+        scrollDoc.classList.add('unrolled');
+      }, 80);
+    }, 400);
+  }
+
+  // Close scroll
+  function closeScroll() {
+    const landing = document.getElementById('landing');
+    const overlay = document.getElementById('overlay');
+    const scrollDoc = document.getElementById('scrollDoc');
+    const closeBtn = document.getElementById('closeBtn');
+
+    scrollDoc.classList.remove('unrolled');
+
+    setTimeout(() => {
+      overlay.classList.remove('open');
+      closeBtn.classList.remove('show');
+      landing.classList.remove('hide');
+    }, 600);
+  }
+
+  // Accept
+  function acceptAgreement() {
+    const btn = document.getElementById('acceptBtn');
+    const banner = document.getElementById('confirmedBanner');
+    btn.textContent = '✔ Agreement Accepted — Vachan Diya Gaya';
+    btn.disabled = true;
+    banner.classList.add('show');
+
+    // Burst of petals
+    for (let i = 0; i < 20; i++) {
+      setTimeout(createPetal, i * 80);
+    }
+  }
+
+  // Close overlay on backdrop click
+  document.getElementById('overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeScroll();
+  });
+</script>
+</body>
+</html>
